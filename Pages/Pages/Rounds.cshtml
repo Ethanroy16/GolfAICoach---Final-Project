@@ -1,0 +1,65 @@
+﻿@page "/Rounds"
+@{
+    ViewData["Title"] = "My Rounds";
+}
+
+<div class="page-header">
+    <div>
+        <h1>My Rounds</h1>
+        <p>Review your previous rounds and track your progress.</p>
+    </div>
+    <a href="/RecordRound" class="btn-primary">＋ Record Round</a>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Total Rounds</div><div class="stat-value">24</div></div>
+    <div class="stat-card"><div class="stat-label">Best Score</div><div class="stat-value">86</div></div>
+    <div class="stat-card"><div class="stat-label">Average Score</div><div class="stat-value">96.4</div></div>
+    <div class="stat-card"><div class="stat-label">Best Stableford</div><div class="stat-value">38</div></div>
+</div>
+
+<section class="card recent-card">
+    <div class="section-heading">
+        <div>
+            <h3>Round History</h3>
+            <p>Your recorded golfing rounds</p>
+        </div>
+        <span class="badge">24 rounds recorded</span>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>GOLF COURSE</th>
+                    <th>DATE</th>
+                    <th>SCORE</th>
+                    <th>STABLEFORD</th>
+                    <th>PUTTS</th>
+                    <th>FAIRWAYS</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var round in new[] {
+                    new { Course = "North West Golf Club", Date = "06 Dec 2026", Score = 89, Points = 36, Putts = 34, Fairways = "8/14" },
+                    new { Course = "Buncrana Golf Club", Date = "29 Nov 2026", Score = 94, Points = 32, Putts = 36, Fairways = "7/14" },
+                    new { Course = "Portsalon Golf Club", Date = "21 Nov 2026", Score = 98, Points = 30, Putts = 38, Fairways = "6/14" },
+                    new { Course = "Letterkenny Golf Club", Date = "14 Nov 2026", Score = 91, Points = 35, Putts = 35, Fairways = "9/14" },
+                    new { Course = "North West Golf Club", Date = "07 Nov 2026", Score = 86, Points = 38, Putts = 32, Fairways = "10/14" }
+                })
+                {
+                    <tr>
+                        <td><strong>@round.Course</strong></td>
+                        <td>@round.Date</td>
+                        <td><strong>@round.Score</strong></td>
+                        <td>@round.Points</td>
+                        <td>@round.Putts</td>
+                        <td>@round.Fairways</td>
+                        <td><a href="/RoundDetails" class="text-link">Details →</a></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

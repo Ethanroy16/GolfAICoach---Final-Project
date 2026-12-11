@@ -1,0 +1,61 @@
+﻿@page "/RoundDetails"
+@{
+    ViewData["Title"] = "Round Details";
+}
+
+<div class="page-header">
+    <div>
+        <a href="/Rounds" class="text-link">← Back to My Rounds</a>
+        <h1 style="margin-top:12px">North West Golf Club</h1>
+        <p>6 December 2026 · Championship Tees · 18 Holes</p>
+    </div>
+    <span class="badge">Completed Round</span>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card"><div class="stat-label">Total Score</div><div class="stat-value">89</div></div>
+    <div class="stat-card"><div class="stat-label">Stableford Points</div><div class="stat-value">36</div></div>
+    <div class="stat-card"><div class="stat-label">Total Putts</div><div class="stat-value">34</div></div>
+    <div class="stat-card"><div class="stat-label">Fairways Hit</div><div class="stat-value">8/14</div></div>
+</div>
+
+<section class="card recent-card">
+    <h3>Hole-by-Hole Scorecard</h3>
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr><th>HOLE</th><th>PAR</th><th>SCORE</th><th>PUTTS</th><th>FAIRWAY</th><th>GIR</th></tr>
+            </thead>
+            <tbody>
+                @for (int i = 1; i <= 18; i++)
+                {
+                    var par = i % 3 == 0 ? 3 : 4;
+                    var score = par + (i % 4 == 0 ? 2 : i % 3 == 0 ? 1 : 0);
+                    <tr>
+                        <td>@i</td>
+                        <td>@par</td>
+                        <td><strong>@score</strong></td>
+                        <td>@(i % 3 == 0 ? 2 : 2 + i % 2)</td>
+                        <td>@(par == 3 ? "N/A" : i % 2 == 0 ? "Yes" : "No")</td>
+                        <td>@(i % 3 == 0 ? "Yes" : i % 2 == 0 ? "No" : "No")</td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<div class="content-grid">
+    <section class="card">
+        <h3>Front Nine vs Back Nine</h3>
+        <div class="stat-grid">
+            <div><p class="stat-label">Front Nine</p><div class="stat-value">45</div></div>
+            <div><p class="stat-label">Back Nine</p><div class="stat-value">44</div></div>
+        </div>
+    </section>
+    <section class="card">
+        <h3>Round Summary</h3>
+        <p class="muted">A sample round summary showing your overall performance, scoring and putting statistics.</p>
+    </section>
+</div>
+

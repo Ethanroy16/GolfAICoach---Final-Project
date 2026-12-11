@@ -1,0 +1,76 @@
+﻿@page "/Statistics/Miscellaneous"
+@{
+    ViewData["Title"] = "Miscellaneous Statistics";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-heading">
+    <div>
+        <h1>Miscellaneous Statistics</h1>
+        <p>Explore your handicap, Stableford scoring and overall scoring patterns.</p>
+    </div>
+    <a class="btn btn-light" href="/Statistics">← Statistics overview</a>
+</section>
+
+<nav class="stats-tabs">
+    <a href="/Statistics">Overview</a>
+    <a href="/Statistics/Driving">Driving</a>
+    <a href="/Statistics/Irons">Irons</a>
+    <a href="/Statistics/Putting">Putting</a>
+    <a href="/Statistics/Course">Course</a>
+    <a class="selected" href="/Statistics/Miscellaneous">Miscellaneous</a>
+</nav>
+
+<section class="metric-grid four">
+    <article class="metric-card">
+        <span>Handicap Index</span>
+        <strong>24.0</strong>
+        <small>Current sample index</small>
+    </article>
+    <article class="metric-card">
+        <span>Stableford Average</span>
+        <strong>34.2</strong>
+        <small>Per 18 holes</small>
+    </article>
+    <article class="metric-card">
+        <span>Best Stableford</span>
+        <strong>38</strong>
+        <small>Personal best</small>
+    </article>
+    <article class="metric-card">
+        <span>Penalties</span>
+        <strong>1.1</strong>
+        <small>Per round</small>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>Scoring by Hole Par</h2>
+
+        <div class="progress-line">
+            <label>Par 3 average <b>3.7</b></label>
+            <div><i style="width:62%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Par 4 average <b>5.0</b></label>
+            <div><i style="width:83%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Par 5 average <b>5.8</b></label>
+            <div><i style="width:77%"></i></div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Scoring Distribution</h2>
+
+        <div class="legend-list">
+            <span>Birdies <b>4%</b></span>
+            <span>Pars <b>26%</b></span>
+            <span>Bogeys <b>37%</b></span>
+            <span>Double bogeys <b>22%</b></span>
+            <span>Triple bogey+ <b>11%</b></span>
+        </div>
+    </article>
+</section>

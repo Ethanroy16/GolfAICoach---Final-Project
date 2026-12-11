@@ -1,0 +1,136 @@
+﻿@page "/Dashboard"
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Good morning, Golfer 👋</h1>
+        <p>Here's an overview of your golfing performance.</p>
+    </div>
+    <a href="/RecordRound" class="btn-primary">＋ Record Round</a>
+</div>
+
+<div class="welcome-banner">
+    <div>
+        <span class="banner-label">YOUR GOLF JOURNEY</span>
+        <h2>Every round is an opportunity to improve.</h2>
+        <p>Track your performance and discover where you can improve.</p>
+    </div>
+    <div class="banner-handicap">
+        <small>CURRENT HANDICAP</small>
+        <strong>24.0</strong>
+        <span>Keep working on your game!</span>
+    </div>
+</div>
+
+<div class="stat-grid">
+    <div class="stat-card">
+        <div class="stat-label">Current Handicap</div>
+        <div class="stat-value">24.0</div>
+        <div class="stat-description">Your playing handicap index</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Score</div>
+        <div class="stat-value">96.4</div>
+        <div class="stat-description">Last 10 rounds</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Average Putts</div>
+        <div class="stat-value">36.2</div>
+        <div class="stat-description">Per 18 holes</div>
+    </div>
+    <div class="stat-card">
+        <div class="stat-label">Fairways Hit</div>
+        <div class="stat-value">48%</div>
+        <div class="stat-description">Average accuracy</div>
+    </div>
+</div>
+
+<div class="content-grid">
+    <section class="card">
+        <div class="section-heading">
+            <div>
+                <h3>Scoring Performance</h3>
+                <p>Your recent scoring averages</p>
+            </div>
+            <span class="badge">Last 6 rounds</span>
+        </div>
+
+        <div class="chart-container">
+            <div class="chart-bars">
+                @foreach (var score in new[] { 95, 101, 92, 98, 94, 89 })
+                {
+                    <div class="chart-column">
+                        <span>@score</span>
+                        <div class="chart-bar" style="height:@((score - 75) * 3)px"></div>
+                    </div>
+                }
+            </div>
+            <div class="chart-labels">
+                <span>Round 1</span><span>Round 2</span>
+                <span>Round 3</span><span>Round 4</span>
+                <span>Round 5</span><span>Round 6</span>
+            </div>
+        </div>
+    </section>
+
+    <section class="card coach-card">
+        <div class="coach-icon">✦</div>
+        <span class="banner-label">YOUR AI COACH</span>
+        <h3>Ready to improve your game?</h3>
+        <p>Your personal golf coach can help identify weaknesses and suggest ways to improve your performance.</p>
+        <a href="/AIcoach" class="btn-primary">Talk to AI Coach →</a>
+    </section>
+</div>
+
+<section class="card recent-card">
+    <div class="section-heading">
+        <div>
+            <h3>Recent Rounds</h3>
+            <p>Your latest golfing activity</p>
+        </div>
+        <a href="/Rounds" class="text-link">View all rounds →</a>
+    </div>
+
+    <div class="table-wrapper">
+        <table>
+            <thead>
+                <tr>
+                    <th>COURSE</th>
+                    <th>DATE</th>
+                    <th>SCORE</th>
+                    <th>PUTTS</th>
+                    <th>STATUS</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td>North West Golf Club</td>
+                    <td>06 Dec 2026</td>
+                    <td><strong>89</strong></td>
+                    <td>34</td>
+                    <td><span class="badge">Completed</span></td>
+                    <td><a href="/RoundDetails" class="text-link">View →</a></td>
+                </tr>
+                <tr>
+                    <td>Buncrana Golf Club</td>
+                    <td>29 Nov 2026</td>
+                    <td><strong>94</strong></td>
+                    <td>36</td>
+                    <td><span class="badge">Completed</span></td>
+                    <td><a href="/RoundDetails" class="text-link">View →</a></td>
+                </tr>
+                <tr>
+                    <td>Portsalon Golf Club</td>
+                    <td>21 Nov 2026</td>
+                    <td><strong>98</strong></td>
+                    <td>38</td>
+                    <td><span class="badge">Completed</span></td>
+                    <td><a href="/RoundDetails" class="text-link">View →</a></td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+</section>

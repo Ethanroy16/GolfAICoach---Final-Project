@@ -1,0 +1,39 @@
+﻿@page "/Courses"
+@{
+    ViewData["Title"] = "Golf Courses";
+}
+
+<div class="page-header">
+    <div>
+        <h1>Golf Courses</h1>
+        <p>Explore golf courses and their course information.</p>
+    </div>
+    <span class="badge">Donegal Golf Courses</span>
+</div>
+
+<div class="course-grid">
+    @foreach (var course in new[] {
+        new { Name = "North West Golf Club", Location = "Buncrana, Donegal", Par = 72, Distance = "6,600 yards", Rating = "72.1", Slope = "129" },
+        new { Name = "Buncrana Golf Club", Location = "Buncrana, Donegal", Par = 70, Distance = "5,800 yards", Rating = "69.5", Slope = "121" },
+        new { Name = "Portsalon Golf Club", Location = "Portsalon, Donegal", Par = 72, Distance = "6,600 yards", Rating = "72.4", Slope = "132" },
+        new { Name = "Letterkenny Golf Club", Location = "Letterkenny, Donegal", Par = 71, Distance = "6,200 yards", Rating = "70.8", Slope = "124" },
+        new { Name = "Rosapenna Golf Resort", Location = "Downings, Donegal", Par = 72, Distance = "7,200 yards", Rating = "74.0", Slope = "138" },
+        new { Name = "Narin & Portnoo Golf Club", Location = "Portnoo, Donegal", Par = 73, Distance = "6,600 yards", Rating = "73.0", Slope = "130" }
+    })
+    {
+        <div class="card course-card">
+            <div class="course-placeholder">⛳</div>
+            <div class="course-content">
+                <span class="course-location">📍 @course.Location</span>
+                <h3>@course.Name</h3>
+                <div class="course-details">
+                    <div><small>PAR</small><strong>@course.Par</strong></div>
+                    <div><small>DISTANCE</small><strong>@course.Distance</strong></div>
+                    <div><small>COURSE RATING</small><strong>@course.Rating</strong></div>
+                    <div><small>SLOPE</small><strong>@course.Slope</strong></div>
+                </div>
+                <a href="/RecordRound" class="btn-outline full-width">Record a Round →</a>
+            </div>
+        </div>
+    }
+</div>

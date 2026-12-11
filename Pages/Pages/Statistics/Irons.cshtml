@@ -1,0 +1,78 @@
+﻿@page "/Statistics/Irons"
+@{
+    ViewData["Title"] = "Iron Statistics";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-heading">
+    <div>
+        <h1>Iron & Approach Performance</h1>
+        <p>See how often you reach greens and where your approach game can improve.</p>
+    </div>
+    <a class="btn btn-light" href="/Statistics">← Statistics overview</a>
+</section>
+
+<nav class="stats-tabs">
+    <a href="/Statistics">Overview</a>
+    <a href="/Statistics/Driving">Driving</a>
+    <a class="selected" href="/Statistics/Irons">Irons</a>
+    <a href="/Statistics/Putting">Putting</a>
+    <a href="/Statistics/Course">Course</a>
+    <a href="/Statistics/Miscellaneous">Miscellaneous</a>
+</nav>
+
+<section class="metric-grid four">
+    <article class="metric-card">
+        <span>Greens in Regulation</span>
+        <strong>29%</strong>
+        <small>5.2 greens per round</small>
+    </article>
+    <article class="metric-card">
+        <span>GIR Missed</span>
+        <strong>71%</strong>
+        <small>12.8 per round</small>
+    </article>
+    <article class="metric-card">
+        <span>Par 3 GIR</span>
+        <strong>34%</strong>
+        <small>Sample performance</small>
+    </article>
+    <article class="metric-card">
+        <span>Approach Focus</span>
+        <strong>Mid-irons</strong>
+        <small>Practice distance control</small>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>GIR by Hole Type</h2>
+
+        <div class="progress-line">
+            <label>Par 3 <b>34%</b></label>
+            <div><i style="width:34%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Par 4 <b>26%</b></label>
+            <div><i style="width:26%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Par 5 <b>31%</b></label>
+            <div><i style="width:31%"></i></div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Approach Insights</h2>
+
+        <div class="insight-item">
+            <b>Greens in regulation</b>
+            <p>You currently reach approximately 5 greens per round in the sample data.</p>
+        </div>
+
+        <div class="insight-item">
+            <b>Practice recommendation</b>
+            <p>Work on consistent contact and distance control with mid-irons.</p>
+        </div>
+    </article>
+</section>

@@ -1,0 +1,98 @@
+﻿@{
+    var title = ViewData["Title"] as string ?? "Dashboard";
+    var currentPath = Context.Request.Path.Value?.TrimEnd('/').ToLowerInvariant() ?? "";
+    var isStatistics = currentPath.StartsWith("/statistics");
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@title | Golf AI Coach</title>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
+</head>
+<body>
+    <div class="app-container">
+        <aside class="sidebar" id="sidebar">
+            <a href="/Dashboard" class="brand">
+                <div class="brand-icon">⛳</div>
+                <div>
+                    <h2>Golf<span>AI</span></h2>
+                    <small>PERSONAL GOLF COACH</small>
+                </div>
+            </a>
+
+            <div class="nav-section">
+                <span class="nav-heading">MAIN MENU</span>
+                <a href="/Dashboard" class="nav-link @(currentPath == "/dashboard" ? "active" : "")">
+                    <span>▦</span> Dashboard
+                </a>
+                <a href="/Rounds" class="nav-link @(currentPath == "/rounds" || currentPath.StartsWith("/round") && currentPath != "/recordround" ? "active" : "")">
+                    <span>◷</span> My Rounds
+                </a>
+                <a href="/RecordRound" class="nav-link @(currentPath == "/recordround" ? "active" : "")">
+                    <span>＋</span> Record Round
+                </a>
+                <a href="/Courses" class="nav-link @(currentPath == "/courses" ? "active" : "")">
+                    <span>⌖</span> Golf Courses
+                </a>
+                <a href="/Statistics" class="nav-link @(isStatistics ? "active" : "")">
+                    <span>▥</span> Statistics
+                </a>
+
+                <span class="nav-heading second-heading">COACHING</span>
+                <a href="/AICoach" class="nav-link @(currentPath == "/aicoach" ? "active" : "")">
+                    <span>✦</span> AI Golf Coach
+                    <span class="new-badge">AI</span>
+                </a>
+            </div>
+
+            <div class="sidebar-bottom">
+                <a href="/Profile" class="nav-link @(currentPath == "/profile" ? "active" : "")">
+                    <span>◉</span> My Profile
+                </a>
+                <a href="/Login" class="nav-link @(currentPath == "/login" ? "active" : "")">
+                    <span>↪</span> Login / Register
+                </a>
+
+                <div class="sidebar-user">
+                    <div class="user-avatar">G</div>
+                    <div>
+                        <strong>Golf Player</strong>
+                        <small>Amateur Golfer</small>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <div class="main-wrapper">
+            <header class="topbar">
+                <button class="menu-toggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+                <div class="breadcrumb">
+                    Golf AI Coach <span>/</span> <strong>@title</strong>
+                </div>
+                <div class="topbar-right">
+                    <div class="handicap-display">
+                        <small>YOUR HANDICAP</small>
+                        <strong>24.0</strong>
+                    </div>
+                    <a href="/Profile" class="top-avatar" aria-label="Open profile">G</a>
+                </div>
+            </header>
+
+            <main class="main-content">
+                @RenderBody()
+            </main>
+
+            <footer class="footer">
+                <span>Golf AI Coach</span>
+                <span>Improve your game, one round at a time.</span>
+            </footer>
+        </div>
+    </div>
+
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

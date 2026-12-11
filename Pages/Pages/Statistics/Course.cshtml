@@ -1,0 +1,111 @@
+﻿@page "/Statistics/Course"
+@{
+    ViewData["Title"] = "Course Statistics";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-heading">
+    <div>
+        <h1>Course Performance</h1>
+        <p>Compare your front nine, back nine and performance on individual holes.</p>
+    </div>
+    <a class="btn btn-light" href="/Statistics">← Statistics overview</a>
+</section>
+
+<nav class="stats-tabs">
+    <a href="/Statistics">Overview</a>
+    <a href="/Statistics/Driving">Driving</a>
+    <a href="/Statistics/Irons">Irons</a>
+    <a href="/Statistics/Putting">Putting</a>
+    <a class="selected" href="/Statistics/Course">Course</a>
+    <a href="/Statistics/Miscellaneous">Miscellaneous</a>
+</nav>
+
+<section class="metric-grid four">
+    <article class="metric-card">
+        <span>Front Nine Average</span>
+        <strong>48.2</strong>
+        <small>Average score</small>
+    </article>
+    <article class="metric-card">
+        <span>Back Nine Average</span>
+        <strong>47.1</strong>
+        <small>Average score</small>
+    </article>
+    <article class="metric-card">
+        <span>Hardest Hole</span>
+        <strong>Hole 7</strong>
+        <small>+2.1 over par</small>
+    </article>
+    <article class="metric-card">
+        <span>Easiest Hole</span>
+        <strong>Hole 3</strong>
+        <small>Closest to par</small>
+    </article>
+</section>
+
+<section class="panel">
+    <h2>Hole-by-Hole Performance</h2>
+    <p class="muted">Select a hole to view its sample performance details.</p>
+
+    <div class="hole-grid" id="courseHoleGrid">
+        <button><small>Hole 1</small><b>5.1</b></button>
+        <button><small>Hole 2</small><b>5.0</b></button>
+        <button><small>Hole 3</small><b>4.1</b></button>
+        <button><small>Hole 4</small><b>6.1</b></button>
+        <button><small>Hole 5</small><b>5.1</b></button>
+        <button><small>Hole 6</small><b>5.1</b></button>
+        <button class="hard-hole"><small>Hole 7</small><b>6.1</b></button>
+        <button><small>Hole 8</small><b>4.1</b></button>
+        <button><small>Hole 9</small><b>5.1</b></button>
+        <button><small>Hole 10</small><b>5.1</b></button>
+        <button><small>Hole 11</small><b>5.1</b></button>
+        <button><small>Hole 12</small><b>6.1</b></button>
+        <button><small>Hole 13</small><b>4.1</b></button>
+        <button><small>Hole 14</small><b>5.1</b></button>
+        <button><small>Hole 15</small><b>6.1</b></button>
+        <button><small>Hole 16</small><b>5.1</b></button>
+        <button><small>Hole 17</small><b>4.1</b></button>
+        <button><small>Hole 18</small><b>5.1</b></button>
+    </div>
+
+    <p id="holeInsight" class="notice">
+        Choose a hole to see its average score and scoring trend.
+    </p>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>Front Nine vs Back Nine</h2>
+
+        <div class="compare-grid">
+            <div>
+                <small>FRONT NINE</small>
+                <strong>48.2</strong>
+                <span>Average score</span>
+            </div>
+            <div>
+                <small>BACK NINE</small>
+                <strong>47.1</strong>
+                <span>Average score</span>
+            </div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Course Comparison</h2>
+
+        <div class="progress-line">
+            <label>Buncrana Golf Club <b>91.2</b></label>
+            <div><i style="width:72%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>North West Golf Club <b>93.4</b></label>
+            <div><i style="width:80%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Ballyliffin Golf Club <b>96.1</b></label>
+            <div><i style="width:88%"></i></div>
+        </div>
+    </article>
+</section>

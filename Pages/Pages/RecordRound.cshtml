@@ -1,0 +1,152 @@
+﻿@page "/RecordRound"
+@{
+    ViewData["Title"] = "Record Round";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-heading">
+    <div>
+        <h1>Record a Round</h1>
+        <p>Choose your course and tees, then enter your scorecard hole by hole.</p>
+    </div>
+    <a class="btn-light" href="/Rounds">View My Rounds</a>
+</section>
+
+<div class="notice">
+    Course information is sample data for this proof of concept. In the full application,
+    selecting a course and tee will automatically load its par, stroke index, course rating,
+    slope and hole information from the database.
+</div>
+
+<section class="panel form-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>Round Information</h2>
+            <p>Select the course and tees used for this round.</p>
+        </div>
+    </div>
+
+    <div class="form-grid three">
+        <label>
+            Golf course
+            <select id="roundCourse">
+                <option>Buncrana Golf Club</option>
+                <option>North West Golf Club</option>
+                <option>Ballyliffin Golf Club - Old Links</option>
+                <option>Donegal Golf Club</option>
+                <option>Portsalon Golf Club</option>
+            </select>
+        </label>
+
+        <label>
+            Tees
+            <select id="roundTees">
+                <option>White</option>
+                <option>Yellow</option>
+                <option>Blue</option>
+                <option>Red</option>
+            </select>
+        </label>
+
+        <label>
+            Date played
+            <input id="roundDate" type="date" />
+        </label>
+
+        <label>
+            Round type
+            <select id="roundType">
+                <option>General Play</option>
+                <option>Competition</option>
+                <option>Practice</option>
+            </select>
+        </label>
+
+        <label>
+            Weather
+            <select id="roundWeather">
+                <option>Dry</option>
+                <option>Cloudy</option>
+                <option>Windy</option>
+                <option>Rain</option>
+            </select>
+        </label>
+
+        <label>
+            Handicap index
+            <input id="roundHandicap" type="number" min="0" max="54" step="0.1" value="24.0" />
+        </label>
+    </div>
+
+    <div class="course-facts">
+        <div><small>Location</small><b id="courseLocation">Buncrana, Co. Donegal</b></div>
+        <div><small>Par</small><b id="coursePar">71</b></div>
+        <div><small>Course rating</small><b id="courseRating">69.8</b></div>
+        <div><small>Slope</small><b id="courseSlope">119</b></div>
+    </div>
+</section>
+
+<section class="panel form-panel">
+    <div class="panel-heading">
+        <div>
+            <h2>18-Hole Scorecard</h2>
+            <p>Enter your score and putts. Tap FIR and GIR to switch between a tick and a cross.</p>
+        </div>
+        <span class="pill">18 holes</span>
+    </div>
+
+    <div class="table-scroll">
+        <table class="scorecard">
+            <thead>
+                <tr>
+                    <th>Hole</th>
+                    <th>Par</th>
+                    <th>Score</th>
+                    <th>S.I.</th>
+                    <th>FIR</th>
+                    <th>GIR</th>
+                    <th>Putts</th>
+                    <th>Points</th>
+                </tr>
+            </thead>
+
+            <tbody id="scorecardBody"></tbody>
+
+            <tfoot>
+                <tr>
+                    <th colspan="2">Totals</th>
+                    <th id="scoreTotal">0</th>
+                    <th>—</th>
+                    <th id="firTotal">0%</th>
+                    <th id="girTotal">0%</th>
+                    <th id="puttsTotal">0</th>
+                    <th id="pointsTotal">0</th>
+                </tr>
+            </tfoot>
+        </table>
+    </div>
+
+    <div class="scorecard-actions">
+        <button class="btn-light" type="button" id="resetScorecard">
+            Reset scorecard
+        </button>
+
+        <button class="btn" type="button" id="saveRound">
+            Save Round
+        </button>
+    </div>
+
+    <p id="roundMessage" class="form-message" aria-live="polite"></p>
+</section>
+
+@section Scripts {
+    <script>
+        (() => {
+            const dateInput = document.getElementById("roundDate");
+
+            if (dateInput && !dateInput.value) {
+                dateInput.value = new Date().toISOString().slice(0, 10);
+            }
+        })();
+    </script>
+}

@@ -1,0 +1,78 @@
+﻿@page "/Statistics/Putting"
+@{
+    ViewData["Title"] = "Putting Statistics";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-heading">
+    <div>
+        <h1>Putting Performance</h1>
+        <p>Analyse your performance on the greens and identify opportunities to save shots.</p>
+    </div>
+    <a class="btn btn-light" href="/Statistics">← Statistics overview</a>
+</section>
+
+<nav class="stats-tabs">
+    <a href="/Statistics">Overview</a>
+    <a href="/Statistics/Driving">Driving</a>
+    <a href="/Statistics/Irons">Irons</a>
+    <a class="selected" href="/Statistics/Putting">Putting</a>
+    <a href="/Statistics/Course">Course</a>
+    <a href="/Statistics/Miscellaneous">Miscellaneous</a>
+</nav>
+
+<section class="metric-grid four">
+    <article class="metric-card">
+        <span>Putts per Round</span>
+        <strong>35.4</strong>
+        <small>18-hole average</small>
+    </article>
+    <article class="metric-card">
+        <span>Putts per Hole</span>
+        <strong>1.97</strong>
+        <small>Average per hole</small>
+    </article>
+    <article class="metric-card">
+        <span>One-Putt Holes</span>
+        <strong>24%</strong>
+        <small>Of holes played</small>
+    </article>
+    <article class="metric-card">
+        <span>Three-Putt Holes</span>
+        <strong>10%</strong>
+        <small>Opportunity to improve</small>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>Putting Breakdown</h2>
+
+        <div class="progress-line">
+            <label>One putts <b>24%</b></label>
+            <div><i style="width:24%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Two putts <b>66%</b></label>
+            <div><i style="width:66%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>Three or more putts <b>10%</b></label>
+            <div><i style="width:10%"></i></div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Putting Insights</h2>
+
+        <div class="insight-item">
+            <b>Three-putt opportunities</b>
+            <p>Reducing three-putts could save valuable strokes over a full round.</p>
+        </div>
+
+        <div class="insight-item">
+            <b>Distance control</b>
+            <p>Work on lag putting to leave shorter second putts and improve consistency.</p>
+        </div>
+    </article>
+</section>

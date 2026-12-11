@@ -1,0 +1,47 @@
+﻿@page "/Profile"
+@{
+    ViewData["Title"] = "My Profile";
+}
+
+<div class="page-header">
+    <div>
+        <h1>My Profile</h1>
+        <p>Manage your golfing information and preferences.</p>
+    </div>
+    <button class="btn-primary" type="button" onclick="alert('Profile editing will be added in a later development stage.')">Edit Profile</button>
+</div>
+
+<div class="profile-layout">
+    <section class="card profile-summary">
+        <div class="profile-avatar">G</div>
+        <h2>Golf Player</h2>
+        <p class="muted">Amateur Golfer</p>
+        <div class="profile-handicap">
+            <span>HANDICAP INDEX</span>
+            <strong>24.0</strong>
+        </div>
+        <span class="badge">Member since 2026</span>
+    </section>
+
+    <section class="card">
+        <h3>Personal Information</h3>
+        <div class="profile-fields">
+            <div><label>Name</label><p>Golf Player</p></div>
+            <div><label>Email</label><p>golfer@example.com</p></div>
+            <div><label>Home Club</label><p>North West Golf Club</p></div>
+            <div><label>Location</label><p>Donegal, Ireland</p></div>
+            <div><label>Playing Experience</label><p>Intermediate</p></div>
+            <div><label>Preferred Format</label><p>Stableford</p></div>
+        </div>
+    </section>
+</div>
+
+<section class="card recent-card">
+    <h3>Golfing Summary</h3>
+    <div class="stat-grid">
+        <div><div class="stat-label">Rounds Played</div><div class="stat-value">24</div></div>
+        <div><div class="stat-label">Best Score</div><div class="stat-value">86</div></div>
+        <div><div class="stat-label">Average Score</div><div class="stat-value">96.4</div></div>
+        <div><div class="stat-label">Best Stableford</div><div class="stat-value">38</div></div>
+    </div>
+</section>

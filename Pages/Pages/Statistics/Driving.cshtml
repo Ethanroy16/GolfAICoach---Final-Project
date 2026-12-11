@@ -1,0 +1,83 @@
+﻿@page "/Statistics/Driving"
+@{
+    ViewData["Title"] = "Driving Statistics";
+    Layout = "/Pages/Shared/_Layout.cshtml";
+}
+
+<section class="page-heading">
+    <div>
+        <h1>Driving Performance</h1>
+        <p>Understand your distance, accuracy and consistency off the tee.</p>
+    </div>
+    <a class="btn btn-light" href="/Statistics">← Statistics overview</a>
+</section>
+
+<nav class="stats-tabs">
+    <a href="/Statistics">Overview</a>
+    <a class="selected" href="/Statistics/Driving">Driving</a>
+    <a href="/Statistics/Irons">Irons</a>
+    <a href="/Statistics/Putting">Putting</a>
+    <a href="/Statistics/Course">Course</a>
+    <a href="/Statistics/Miscellaneous">Miscellaneous</a>
+</nav>
+
+<section class="metric-grid four">
+    <article class="metric-card">
+        <span>Average Drive</span>
+        <strong>228 yd</strong>
+        <small>All recorded drives</small>
+    </article>
+    <article class="metric-card">
+        <span>Longest Drive</span>
+        <strong>276 yd</strong>
+        <small>Personal best</small>
+    </article>
+    <article class="metric-card">
+        <span>Fairways Hit</span>
+        <strong>57%</strong>
+        <small>8 of 14 average</small>
+    </article>
+    <article class="metric-card">
+        <span>Missed Fairways</span>
+        <strong>43%</strong>
+        <small>6 of 14 average</small>
+    </article>
+</section>
+
+<section class="dashboard-grid">
+    <article class="panel">
+        <h2>Driving Distance by Club</h2>
+        <p class="muted">Illustrative average carry distances.</p>
+
+        <div class="progress-line">
+            <label>Driver <b>228 yd</b></label>
+            <div><i style="width:95%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>3 Wood <b>215 yd</b></label>
+            <div><i style="width:89%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>3 Hybrid <b>195 yd</b></label>
+            <div><i style="width:81%"></i></div>
+        </div>
+        <div class="progress-line">
+            <label>5 Iron <b>175 yd</b></label>
+            <div><i style="width:73%"></i></div>
+        </div>
+    </article>
+
+    <article class="panel">
+        <h2>Driving Insights</h2>
+
+        <div class="insight-item">
+            <b>Fairway accuracy</b>
+            <p>You find around 8 fairways per round. Improving tee-shot direction could create more approach opportunities.</p>
+        </div>
+
+        <div class="insight-item">
+            <b>Distance consistency</b>
+            <p>Your sample average drive is 228 yards, with a longest recorded drive of 276 yards.</p>
+        </div>
+    </article>
+</section>

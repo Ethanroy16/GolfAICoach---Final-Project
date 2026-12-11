@@ -1,0 +1,140 @@
+﻿@page "/AIcoach"
+@{
+    ViewData["Title"] = "AI Golf Coach";
+}
+
+<div class="page-header">
+    <div>
+        <h1>AI Golf Coach</h1>
+        <p>Your personal golfing assistant, ready to help improve your game.</p>
+    </div>
+    <span class="badge">✦ AI Assistant</span>
+</div>
+
+<div class="chat-layout">
+    <section class="card chat-main">
+        <div class="chat-header">
+            <div class="coach-icon">✦</div>
+            <div>
+                <strong>Golf AI Coach</strong>
+                <small><span class="online-dot"></span> Online · Prototype assistant</small>
+            </div>
+        </div>
+
+        <div class="chat-messages" id="chatMessages">
+            <div class="message assistant-message">
+                <div class="message-avatar">⛳</div>
+                <div class="message-content">
+                    <strong>Golf AI Coach</strong>
+                    <p>Hello! I'm your personal golf coach. I can help you understand your performance, identify weaknesses and suggest ways to improve.</p>
+                    <p>What would you like to work on today?</p>
+                </div>
+            </div>
+
+            <div class="message user-message">
+                <div class="message-content">
+                    <p>How can I improve my scoring?</p>
+                </div>
+            </div>
+
+            <div class="message assistant-message">
+                <div class="message-avatar">⛳</div>
+                <div class="message-content">
+                    <strong>Golf AI Coach</strong>
+                    <p>Based on your sample statistics, I'd suggest focusing on three areas:</p>
+                    <ul>
+                        <li>Improve your driving accuracy.</li>
+                        <li>Work on reducing three-putts.</li>
+                        <li>Focus on course management around difficult holes.</li>
+                    </ul>
+                    <p>Reducing unnecessary dropped shots could make a real difference to your scores!</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="suggestion-area">
+            <span>TRY ASKING</span>
+            <div class="suggestion-buttons">
+                <button type="button" onclick="useSuggestion('How can I improve my putting?')">Improve my putting</button>
+                <button type="button" onclick="useSuggestion('Analyse my last round.')">Analyse my last round</button>
+                <button type="button" onclick="useSuggestion('What are my biggest weaknesses?')">My weaknesses</button>
+            </div>
+        </div>
+
+        <form class="chat-input" id="chatForm">
+            <input type="text" id="chatInput" placeholder="Ask your golf coach anything..." />
+            <button type="submit" class="btn-primary">Send →</button>
+        </form>
+        <p class="chat-disclaimer">Prototype demonstration – AI responses are sample content.</p>
+    </section>
+
+    <aside class="card coach-sidebar">
+        <h3>Your Golf Snapshot</h3>
+        <div class="coach-stat"><span>Handicap</span><strong>24.0</strong></div>
+        <div class="coach-stat"><span>Average Score</span><strong>96.4</strong></div>
+        <div class="coach-stat"><span>Average Putts</span><strong>36.2</strong></div>
+        <div class="coach-stat"><span>Fairways Hit</span><strong>48%</strong></div>
+
+        <hr />
+
+        <h3>Coaching Topics</h3>
+        <div class="topic-item">⛳ Driving accuracy</div>
+        <div class="topic-item">◎ Short game</div>
+        <div class="topic-item">◉ Putting performance</div>
+        <div class="topic-item">✦ Course management</div>
+
+        <a href="/Statistics" class="btn-outline full-width">View My Statistics</a>
+    </aside>
+</div>
+
+@section Scripts {
+    <script>
+        const chatForm = document.getElementById("chatForm");
+        const chatInput = document.getElementById("chatInput");
+        const chatMessages = document.getElementById("chatMessages");
+
+        function useSuggestion(message) {
+            chatInput.value = message;
+            chatInput.focus();
+        }
+
+        chatForm.addEventListener("submit", function (event) {
+            event.preventDefault();
+
+            const message = chatInput.value.trim();
+            if (!message) return;
+
+            const userMessage = document.createElement("div");
+            userMessage.className = "message user-message";
+
+            const content = document.createElement("div");
+            content.className = "message-content";
+
+            const paragraph = document.createElement("p");
+            paragraph.textContent = message;
+
+            content.appendChild(paragraph);
+            userMessage.appendChild(content);
+            chatMessages.appendChild(userMessage);
+
+            const response = document.createElement("div");
+            response.className = "message assistant-message";
+
+            const responseContent = document.createElement("div");
+            responseContent.className = "message-content";
+
+            const heading = document.createElement("strong");
+            heading.textContent = "Golf AI Coach";
+
+            const reply = document.createElement("p");
+            reply.textContent = "Thanks for your question! This is a prototype of your personal golf coach. Once the AI integration is implemented, I will be able to analyse your actual round history and provide personalised advice.";
+
+            responseContent.append(heading, reply);
+            response.appendChild(responseContent);
+
+            chatMessages.appendChild(response);
+            chatInput.value = "";
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        });
+    </script>
+}

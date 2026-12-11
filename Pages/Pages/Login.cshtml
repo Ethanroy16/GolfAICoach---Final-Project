@@ -1,0 +1,301 @@
+﻿@page "/Login"
+@{
+    ViewData["Title"] = "Login";
+    Layout = null;
+}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login | Golf AI Coach</title>
+
+    <link rel="stylesheet" href="~/css/site.css" />
+
+    <style>
+            * {
+                box-sizing: border-box;
+            }
+
+            body {
+                margin: 0;
+                min-height: 100vh;
+                font-family: Arial, sans-serif;
+                background: #f3f7f3;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 25px;
+            }
+
+            .login-container {
+                width: 100%;
+                max-width: 1050px;
+                min-height: 620px;
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                background: white;
+                border-radius: 22px;
+                overflow: hidden;
+                box-shadow: 0 15px 50px rgba(0,0,0,.08);
+            }
+
+            .login-banner {
+                background: linear-gradient(145deg, #123f2b, #24764b);
+                color: white;
+                padding: 65px 50px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+            .logo {
+                font-size: 30px;
+                font-weight: 800;
+                margin-bottom: 65px;
+            }
+
+                .logo span {
+                    color: #a8e6bd;
+                }
+
+            .login-banner h1 {
+                font-size: 39px;
+                line-height: 1.2;
+                margin-bottom: 18px;
+            }
+
+            .login-banner p {
+                color: #d7e9dc;
+                line-height: 1.7;
+                font-size: 15px;
+            }
+
+            .golf-icon {
+                font-size: 75px;
+                margin-top: 35px;
+            }
+
+            .login-form-area {
+                padding: 65px 55px;
+                display: flex;
+                flex-direction: column;
+                justify-content: center;
+            }
+
+                .login-form-area h2 {
+                    color: #183d2b;
+                    font-size: 30px;
+                    margin-bottom: 10px;
+                }
+
+            .subtitle {
+                color: #78847c;
+                margin-bottom: 35px;
+                font-size: 14px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+                .form-group label {
+                    display: block;
+                    color: #344b3b;
+                    font-weight: 600;
+                    font-size: 13px;
+                    margin-bottom: 9px;
+                }
+
+                .form-group input {
+                    width: 100%;
+                    padding: 15px;
+                    border: 1px solid #dce5dd;
+                    border-radius: 9px;
+                    font-size: 14px;
+                    outline: none;
+                }
+
+                    .form-group input:focus {
+                        border-color: #26804c;
+                        box-shadow: 0 0 0 3px rgba(38,128,76,.1);
+                    }
+
+            .login-button {
+                width: 100%;
+                padding: 15px;
+                border: none;
+                border-radius: 9px;
+                background: #24764b;
+                color: white;
+                font-size: 15px;
+                font-weight: 700;
+                cursor: pointer;
+                margin-top: 8px;
+            }
+
+                .login-button:hover {
+                    background: #195c39;
+                }
+
+            .switch-text {
+                text-align: center;
+                color: #78847c;
+                font-size: 14px;
+                margin-top: 25px;
+            }
+
+                .switch-text button {
+                    border: none;
+                    background: none;
+                    color: #24764b;
+                    font-weight: 700;
+                    cursor: pointer;
+                }
+
+            .demo-message {
+                display: none;
+                margin-top: 15px;
+                padding: 12px;
+                border-radius: 8px;
+                background: #e8f5ec;
+                color: #23613c;
+                font-size: 13px;
+                text-align: center;
+            }
+
+            @@media (max-width: 750px) {
+                .login-container {
+                    grid-template-columns: 1fr;
+                }
+
+                .login-banner {
+                    padding: 35px;
+                }
+
+                    .login-banner h1 {
+                        font-size: 29px;
+                    }
+
+                .logo {
+                    margin-bottom: 25px;
+                }
+
+                .golf-icon {
+                    display: none;
+                }
+
+                .login-form-area {
+                    padding: 40px 30px;
+                }
+            }
+    </style>
+</head>
+
+<body>
+    <div class="login-container">
+
+        <div class="login-banner">
+            <div class="logo">Golf<span>AI</span></div>
+
+            <h1>Play smarter.<br />Improve faster.</h1>
+
+            <p>
+                Your personal golf companion. Track your rounds,
+                understand your performance and get insights to
+                help improve your game.
+            </p>
+
+            <div class="golf-icon">⛳</div>
+        </div>
+
+        <div class="login-form-area">
+
+            <div id="formHeading">
+                <h2>Welcome back</h2>
+                <p class="subtitle">Sign in to continue to your golf dashboard.</p>
+            </div>
+
+            <form onsubmit="demoLogin(event)">
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" placeholder="Enter your email" required />
+                </div>
+
+                <div class="form-group">
+                    <label for="password">Password</label>
+                    <input type="password" id="password" placeholder="Enter your password" required />
+                </div>
+
+                <div class="form-group" id="confirmGroup" style="display:none;">
+                    <label for="confirmPassword">Confirm Password</label>
+                    <input type="password" id="confirmPassword" placeholder="Confirm your password" />
+                </div>
+
+                <button type="submit" class="login-button" id="submitButton">
+                    Sign In
+                </button>
+
+                <div class="demo-message" id="demoMessage">
+                    Demo successful! Taking you to your dashboard...
+                </div>
+            </form>
+
+            <div class="switch-text">
+                <span id="switchLabel">Don't have an account?</span>
+                <button type="button" onclick="toggleForm()" id="switchButton">
+                    Create Account
+                </button>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+            let registerMode = false;
+
+            function toggleForm() {
+                registerMode = !registerMode;
+
+                document.getElementById("formHeading").innerHTML = registerMode
+                    ? '<h2>Create account</h2><p class="subtitle">Start tracking and improving your golf game.</p>'
+                    : '<h2>Welcome back</h2><p class="subtitle">Sign in to continue to your golf dashboard.</p>';
+
+                document.getElementById("confirmGroup").style.display =
+                    registerMode ? "block" : "none";
+
+                document.getElementById("submitButton").textContent =
+                    registerMode ? "Create Account" : "Sign In";
+
+                document.getElementById("switchLabel").textContent =
+                    registerMode ? "Already have an account?" : "Don't have an account?";
+
+                document.getElementById("switchButton").textContent =
+                    registerMode ? "Sign In" : "Create Account";
+
+                document.getElementById("demoMessage").style.display = "none";
+            }
+
+            function demoLogin(event) {
+                event.preventDefault();
+
+                if (registerMode) {
+                    const password = document.getElementById("password").value;
+                    const confirm = document.getElementById("confirmPassword").value;
+
+                    if (password !== confirm) {
+                        alert("Passwords do not match.");
+                        return;
+                    }
+                }
+
+                document.getElementById("demoMessage").style.display = "block";
+
+                setTimeout(() => {
+                    window.location.href = "/Dashboard";
+                }, 700);
+            }
+    </script>
+</body>
+</html>
